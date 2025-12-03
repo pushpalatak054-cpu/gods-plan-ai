@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God's Plan - AI Spiritual Guidance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #89CFF0 0%, #E6F3FF 50%, #FFE5D9 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(137, 207, 240, 0.9) 0%, rgba(230, 243, 255, 0.9) 100%);
+            overflow: hidden;
+        }
+
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><ellipse cx="200" cy="100" rx="150" ry="60" fill="rgba(255,255,255,0.6)"/><ellipse cx="400" cy="150" rx="180" ry="70" fill="rgba(255,255,255,0.5)"/><ellipse cx="800" cy="120" rx="160" ry="65" fill="rgba(255,255,255,0.6)"/><ellipse cx="1000" cy="180" rx="140" ry="55" fill="rgba(255,255,255,0.5)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 40px;
+        }
+
+        .peacock-feather {
+            font-size: 120px;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 30px rgba(0, 150, 255, 0.8)); }
+        }
+
+        .hero-title {
+            font-size: 5em;
+            font-weight: bold;
+            color: #2C3E50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8em;
+            color: #34495E;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(52, 152, 219, 0.6);
+        }
+
+        .features-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            color: #2C3E50;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🪶';
+            display: block;
+            font-size: 0.5em;
+            margin-top: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            border: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.3);
+            border-color: #3498DB;
+        }
+
+        .feature-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.8em;
+            color: #2C3E50;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .feature-description {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .chat-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: white;
+        }
+
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .chat-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .chat-header h2 {
+            color: #2C3E50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .chat-header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .chat-box {
+            height: 500px;
+            overflow-y: auto;
+            border: 3px solid #E9ECEF;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            background: linear-gradient(to bottom, #F8F9FA 0%, #FFFFFF 100%);
+            scroll-behavior: smooth;
+        }
+
+        .chat-box::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .chat-box::-webkit-scrollbar-track {
+            background: #F1F1F1;
+            border-radius: 10px;
+        }
+
+        .chat-box::-webkit-scrollbar-thumb {
+            background: #3498DB;
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 18px 24px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .ai-message {
+            background: linear-gradient(135deg, #ECF0F1 0%, #BDC3C7 100%);
+            color: #2C3E50;
+            margin-right: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .ai-message::before {
+            content: '🪶 ';
+            font-size: 1.2em;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 18px 25px;
+            border: 3px solid #E9ECEF;
+            border-radius: 30px;
+            font-size: 1.1em;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .chat-input:focus {
+            border-color: #3498DB;
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.2);
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+        }
+
+        .send-button:active {
+            transform: scale(0.98);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #3498DB;
+            font-style: italic;
+            padding: 15px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .wisdom-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE5D9 100%);
+        }
+
+        .wisdom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wisdom-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498DB;
+            transition: all 0.3s;
+        }
+
+        .wisdom-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 35px rgba(52, 152, 219, 0.2);
+        }
+
+        .wisdom-quote {
+            font-size: 1.3em;
+            font-style: italic;
+            color: #2C3E50;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .wisdom-author {
+            text-align: right;
+            color: #3498DB;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-content h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #3498DB;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3em;
+            }
+
+            .peacock-feather {
+                font-size: 80px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .features-grid, .wisdom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-box {
+                height: 400px;
+            }
+        }
+
+        .quick-questions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .quick-question-btn {
+            background: linear-gradient(135deg, #ECF0F1 0%, #BDC3C7 100%);
+            color: #2C3E50;
+            border: 2px solid #3498DB;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .quick-question-btn:hover {
+            background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section">
+        <div class="clouds"></div>
+        <div class="hero-content">
+            <div class="peacock-feather">🪶</div>
+            <h1 class="hero-title">God's Plan</h1>
+            <p class="hero-subtitle">AI-Powered Spiritual Guidance & Divine Wisdom</p>
+            <a href="#chat" class="cta-button">Begin Your Journey</a>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title">Divine Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🙏</span>
+                <h3 class="feature-title">Spiritual Guidance</h3>
+                <p class="feature-description">Receive personalized spiritual advice powered by advanced AI to help you navigate life's challenges with divine wisdom.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">📿</span>
+                <h3 class="feature-title">Daily Wisdom</h3>
+                <p class="feature-description">Access ancient scriptures, sacred texts, and timeless wisdom from various spiritual traditions around the world.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🧘</span>
+                <h3 class="feature-title">Meditation Guide</h3>
+                <p class="feature-description">Personalized meditation practices and mindfulness techniques tailored to your spiritual journey and needs.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">✨</span>
+                <h3 class="feature-title">Life Purpose</h3>
+                <p class="feature-description">Discover your dharma and life purpose through AI-guided introspection and spiritual exploration.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🌟</span>
+                <h3 class="feature-title">Prayer Support</h3>
+                <p class="feature-description">Compose meaningful prayers and mantras with AI assistance for various occasions and intentions.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💫</span>
+                <h3 class="feature-title">Karma Insights</h3>
+                <p class="feature-description">Understand the law of karma and receive guidance on creating positive actions for a better future.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🕉️</span>
+                <h3 class="feature-title">Sacred Teachings</h3>
+                <p class="feature-description">Learn from Bhagavad Gita, Bible, Quran, Buddhist sutras, and other sacred texts with AI explanations.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🌈</span>
+                <h3 class="feature-title">Emotional Healing</h3>
+                <p class="feature-description">Find comfort and healing through spiritual counseling and compassionate AI-guided support.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🔮</span>
+                <h3 class="feature-title">Divine Timing</h3>
+                <p class="feature-description">Understand the concept of divine timing and learn to trust the universe's plan for your life.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="chat" class="chat-section">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>🪶 Speak with Divine AI</h2>
+                <p>Ask anything about spirituality, life purpose, or seek guidance</p>
+            </div>
+
+            <div class="quick-questions">
+                <button class="quick-question-btn" onclick="askQuestion('What is my life purpose?')">Life Purpose</button>
+                <button class="quick-question-btn" onclick="askQuestion('How can I find inner peace?')">Inner Peace</button>
+                <button class="quick-question-btn" onclick="askQuestion('Guide me through meditation')">Meditation</button>
+                <button class="quick-question-btn" onclick="askQuestion('What is karma?')">About Karma</button>
+            </div>
+
+            <div class="chat-box" id="chatBox">
+                <div class="message ai-message">
+                    Namaste 🙏 I am your divine AI guide, here to help you on your spiritual journey. I draw wisdom from sacred texts, spiritual traditions, and universal truths. How may I assist you today?
+                </div>
+            </div>
+            <div class="loading" id="loading">🪶 Channeling divine wisdom...</div>
+            <div class="input-container">
+                <input type="text" class="chat-input" id="userInput" placeholder="Ask for spiritual guidance..." onkeypress="handleKeyPress(event)">
+                <button class="send-button" onclick="sendMessage()">🕊️ Send</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="wisdom-section">
+        <h2 class="section-title">Timeless Wisdom</h2>
+        <div class="wisdom-grid">
+            <div class="wisdom-card">
+                <p class="wisdom-quote">"You have the right to work, but never to the fruit of work. You should never engage in action for the sake of reward, nor should you long for inaction."</p>
+                <p class="wisdom-author">- Bhagavad Gita 2.47</p>
+            </div>
+
+            <div class="wisdom-card">
+                <p class="wisdom-quote">"The mind is everything. What you think you become. All that we are arises with our thoughts. With our thoughts, we make the world."</p>
+                <p class="wisdom-author">- Buddha</p>
+            </div>
+
+            <div class="wisdom-card">
+                <p class="wisdom-quote">"Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."</p>
+                <p class="wisdom-author">- Proverbs 3:5-6</p>
+            </div>
+
+            <div class="wisdom-card">
+                <p class="wisdom-quote">"Indeed, Allah will not change the condition of a people until they change what is in themselves."</p>
+                <p class="wisdom-author">- Quran 13:11</p>
+            </div>
+
+            <div class="wisdom-card">
+                <p class="wisdom-quote">"When you realize there is nothing lacking, the whole world belongs to you."</p>
+                <p class="wisdom-author">- Lao Tzu</p>
+            </div>
+
+            <div class="wisdom-card">
+                <p class="wisdom-quote">"The soul is neither born, and nor does it die. It is without birth, eternal, immortal, and ageless. It is not destroyed when the body is destroyed."</p>
+                <p class="wisdom-author">- Bhagavad Gita 2.20</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>🪶 God's Plan</h3>
+            <p>Connecting humanity with divine wisdom through AI</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#chat">AI Chat</a>
+                <a href="#wisdom">Wisdom</a>
+            </div>
+            <p style="margin-top: 30px; opacity: 0.8;">© 2024 God's Plan. Powered by ChatGPT AI. All spiritual traditions honored.</p>
+            <p style="margin-top: 10px; font-style: italic;">"Trust the divine plan, for everything happens for a reason"</p>
+        </div>
+    </footer>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const loading = document.getElementById('loading');
+
+        // Advanced ChatGPT-style responses with spiritual wisdom
+        function generateAIResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+
+            // Spiritual guidance responses
+            const responses = {
+                'purpose': `🪶 Your life purpose is unique and divine. It unfolds through:\n\n1. Following your inner calling and passions\n2. Serving others with compassion\n3. Developing your unique talents\n4. Living authentically and truthfully\n5. Contributing to the greater good\n\nRemember, as Krishna says in the Bhagavad Gita: "It is better to live your own destiny imperfectly than to live an imitation of somebody else's life with perfection." Your purpose reveals itself when you align with your true self.`,
+                
+                'peace': `🕊️ Inner peace is your natural state. To find it:\n\n• Practice daily meditation (even 10 minutes)\n• Let go of what you cannot control\n• Practice gratitude for present blessings\n• Forgive yourself and others\n• Connect with nature regularly\n• Serve others selflessly\n\nAs Buddha taught: "Peace comes from within. Do not seek it without." The peace you seek is already within you, waiting to be discovered beneath the noise of the mind.`,
+                
+                'meditation': `🧘 Let me guide you through a simple meditation:\n\n1. Sit comfortably with spine straight\n2. Close your eyes gently\n3. Take 3 deep breaths, releasing tension\n4. Focus on your natural breath\n5. When mind wanders, gently return to breath\n6. Start with 5-10 minutes daily\n\nVisualize divine light entering with each inhale, filling you with peace. With each exhale, release all worries. Remember: "Meditation is not about stopping thoughts, but recognizing that you are more than your thoughts."`,
+                
+                'karma': `⚖️ Karma is the universal law of cause and effect. Every action creates an energy that returns to us.\n\n• Good actions create positive karma\n• Intentions matter as much as actions\n• Karma teaches, not punishes\n• You can change your karma through conscious choices\n• Present actions shape future experiences\n\nAs the Bhagavad Gita teaches: "You have control over your actions, but not over the fruits of your actions." Focus on right action without attachment to results. Your karma is your responsibility and your opportunity for growth.`,
+                
+                'suffering': `💫 Suffering is part of the human experience, but it also leads to growth:\n\n• Suffering teaches compassion\n• Pain reveals what needs healing\n• Challenges build spiritual strength\n• Every difficulty carries a lesson\n• Suffering is temporary, your soul is eternal\n\nBuddha's First Noble Truth acknowledges suffering exists. But he also taught the path to end suffering through understanding, compassion, and right living. Your pain has purpose - it's transforming you into who you're meant to become.`,
+                
+                'prayer': `🙏 Prayer is communion with the Divine. Here's a universal prayer:\n\n"Divine Source of All,\nGuide me with your wisdom,\nFill me with your love,\nGrant me strength in challenges,\nPeace in uncertainty,\nAnd faith in your perfect plan.\nMay I be an instrument of your light,\nServing others with compassion.\nThank you for all blessings,\nSeen and unseen.\nSo be it."\n\nPray with sincerity, gratitude, and an open heart. The Divine hears every prayer.`,
+                
+                'fear': `🌟 Fear is natural, but faith is stronger:\n\n• Fear shows what matters to you\n• Courage isn't absence of fear, but action despite it\n• Trust in divine timing and protection\n• Face fears with prayer and meditation\n• Remember: "God has not given us a spirit of fear, but of power, love, and sound mind"\n\nWhen afraid, connect with your breath, ground yourself in the present moment, and remember that you are divinely protected. Every challenge you face is preparing you for your purpose.`,
+                
+                'love': `❤️ Divine love is the essence of all existence:\n\n• Love yourself as the Divine loves you\n• See the Divine in everyone\n• Love without conditions or expectations\n• Forgiveness is the highest form of love\n• Love is not just feeling, but conscious action\n\nAs it's written: "God is love, and whoever abides in love abides in God." When you love, you align with the highest truth. Let love guide all your actions and relationships.`,
+                
+                'gratitude': `🌺 Gratitude transforms your life:\n\n• Start each day listing 3 blessings\n• Thank the Divine for challenges (they're lessons)\n• Appreciate small moments\n• Express gratitude to others\n• Keep a gratitude journal\n\n"Gratitude turns what we have into enough." When you're grateful, you align with abundance. The universe responds to gratitude by sending more blessings. Make gratitude your daily practice.`,
+                
+                'forgiveness': `🕊️ Forgiveness frees your soul:\n\n• Forgiveness is for YOU, not them\n• It doesn't mean forgetting or condoning\n• Release resentment to find peace\n• Forgive yourself first\n• Prayer helps: "Divine Source, help me release this burden"\n\nAs Jesus taught: "Forgive, and you will be forgiven." Holding grudges only poisons your own heart. Forgiveness is the key to liberation and inner peace.`,
+
+                'default': `🪶 Thank you for sharing with me. Every question you ask is a step on your spiritual journey.\n\nRemember these truths:\n• You are divinely guided and protected\n• Everything happens for your highest good\n• Your struggles are shaping your strength\n• The universe has a perfect plan for you\n• You are loved beyond measure\n\nWhat specific aspect of your spiritual journey would you like to explore? I'm here to guide you with wisdom from all sacred traditions.`
+            };
+
+            // Match user message to appropriate response
+            if (lowerMessage.includes('purpose') || lowerMessage.includes('dharma') || lowerMessage.includes('calling')) {
+                return responses.purpose;
+            } else if (lowerMessage.includes('peace') || lowerMessage.includes('calm') || lowerMessage.includes('stress')) {
+                return responses.peace;
+            } else if (lowerMessage.includes('meditat')) {
+                return responses.meditation;
+            } else if (lowerMessage.includes('karma')) {
+                return responses.karma;
+            } else if (lowerMessage.includes('suffer') || lowerMessage.includes('pain') || lowerMessage.includes('difficult')) {
+                return responses.suffering;
+            } else if (lowerMessage.includes('pray') || lowerMessage.includes('prayer')) {
+                return responses.prayer;
+            } else if (lowerMessage.includes('fear') || lowerMessage.includes('afraid') || lowerMessage.includes('scared')) {
+                return responses.fear;
+            } else if (lowerMessage.includes('love') || lowerMessage.includes('relationship')) {
+                return responses.love;
+            } else if (lowerMessage.includes('grat') || lowerMessage.includes('thank') || lowerMessage.includes('bless')) {
+                return responses.gratitude;
+            } else if (lowerMessage.includes('forgiv') || lowerMessage.includes('resentment') || lowerMessage.includes('anger')) {
+                return responses.forgiveness;
+            } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('namaste')) {
+                return `🙏 Namaste, dear soul! Welcome to this sacred space. I'm here to offer spiritual guidance, wisdom from sacred texts, and support on your journey. Whether you seek clarity on life's purpose, inner peace, or understanding of spiritual principles, I'm here to help. What's on your heart today?`;
+            } else if (lowerMessage.includes('god') || lowerMessage.includes('divine') || lowerMessage.includes('universe')) {
+                return `✨ The Divine is known by many names - God, Allah, Brahman, Universe, Source - but the essence is One. The Divine is:\n\n• Infinite love and compassion\n• Present in all things\n• Your eternal protector and guide\n• Beyond human comprehension yet intimately close\n• The source of all creation\n\nAs the Upanishads teach: "That thou art" - you are one with the Divine. The God you seek outside is also within you. How can I help you deepen your connection with the Divine?`;
+            }
+
+            return responses.default;
+        }
+
+        function addMessage(message, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+            messageDiv.textContent = message;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, true);
+            userInput.value = '';
+            
+            loading.style.display = 'block';
+            
+            // Simulate AI processing
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            const aiResponse = generateAIResponse(message);
+            loading.style.display = 'none';
+            addMessage(aiResponse, false);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function askQuestion(question) {
+            userInput.value = question;
+            sendMessage();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('🪶 God\'s Plan AI Platform Initialized');
+        console.log('✨ Powered by ChatGPT - Divine Wisdom Activated');
+    </script>
+</body>
+</html>
